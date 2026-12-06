@@ -27,9 +27,11 @@ On a correct platform the two halves of each row match.
 | Platform | Loads:<br>depth1 | Loads:<br>depth2–3 | Loads:<br>outside | Menu:<br>depth1 | Menu:<br>depth2–3 | Menu:<br>outside |
 |---|---|---|---|---|---|---|
 | Claude Code | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
-| Cowork | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Cowork | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ † |
 | Chat (claude.ai web and Desktop) | ✅ | ❌ | ✅ | ✅ | ✅ ⚠️ | ❌ |
 | Mobile app | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
+
+† Offered correctly in a re-test just before submitting; see the note under Cowork.
 
 `claude plugin validate .` on this repo also reports only `skill-menu-probes:probe-depth1` and `skill-menu-probes:probe-outside` as the plugin's skills, which agrees with the loader.
 
@@ -78,6 +80,8 @@ Plugins added to a Claude account reach every platform: Chat, Cowork and the mob
 **Expected:** the menu offers `probe-depth1` and `probe-outside`.<br>
 **Actual:** the menu offers only `probe-depth1`. `probe-outside` runs but isn't offered.
 
+> **Note:** in a re-test just before submitting (2026-12-06 22:50 AWST, plugin 1.0.2), the Cowork menu offered both `probe-depth1` and `probe-outside`, matching the loader. The Cowork part of this bug may have been fixed in the meantime.
+
 ### Mobile app
 
 1. Force-close and reopen the Claude app, then start a new chat.
@@ -106,4 +110,4 @@ Plugins with a nested layout, such as [mattpocock/skills](https://github.com/mat
 
 - claude.ai web, Claude Desktop (Windows) Chat and Cowork tabs, Claude mobile app; Max plan; personal marketplace (not organization sync)
 - Claude Code 2.1.332 / 2.1.337 on Windows
-- Tested 2026-12-06, first with equivalent probes in [bencoman/mattpocock-skills @ be194f7](https://github.com/bencoman/mattpocock-skills/tree/be194f765c34fb5a34d4be69ba28449392ef79a8), then with this repo
+- Tested 2026-12-06 (AWST)
