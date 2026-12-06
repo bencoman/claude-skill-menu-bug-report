@@ -50,7 +50,7 @@ One plugin, `skill-menu-probes`, with four do-nothing probe skills. All have `di
 
 Plugins added to a Claude account reach every platform: Chat, Cowork and the mobile app directly, and Claude Code (v2.1.273 or later, signed in with the same account) as `skill-menu-probes@synced`.
 
-1. On claude.ai or in the Claude Desktop app, go to **Customize → Plugins**.
+1. Open the **Plugins** page: go to `https://claude.ai/plugins`, or in a chat click **+** in the message box → **Plugins** → **Add or manage plugins**.
 2. Click **Add → Add marketplace**, enter `bencoman/claude-skill-menu-bug-report`, and click **Sync**.
 3. Add the **skill-menu-probes** plugin from the marketplace.
 4. Open **Add → Manage marketplaces** and confirm the marketplace shows a **Synced commit**. Open the plugin's page and confirm its version is `1.0.1`.
