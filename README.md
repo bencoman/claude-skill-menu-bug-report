@@ -22,14 +22,14 @@ The **menu** behaves differently on each Claude platform:
 
 **Loads** = the skill loads and runs when invoked.<br>
 **Menu** = the skill is offered when typing `/`.<br>
-On a correct platform the two halves of each row match.
+On a correct platform, each Loads/Menu pair matches.
 
-| Platform | Loads:<br>depth1 | Loads:<br>depth2–3 | Loads:<br>outside | Menu:<br>depth1 | Menu:<br>depth2–3 | Menu:<br>outside |
-|---|---|---|---|---|---|---|
-| Claude Code | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
-| Cowork | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ † |
-| Chat (claude.ai web and Desktop) | ✅ | ❌ | ✅ | ✅ | ✅ ⚠️ | ❌ |
-| Mobile app | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| Platform | depth1:<br>Loads | depth1:<br>Menu | depth2–3:<br>Loads | depth2–3:<br>Menu | outside:<br>Loads | outside:<br>Menu |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Claude Code | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ |
+| Cowork | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ † |
+| Chat (claude.ai web and Desktop) | ✅ | ✅ | ❌ | ✅ ⚠️ | ✅ | ❌ |
+| Mobile app | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
 
 † Offered correctly in a re-test just before submitting; see the note under Cowork.
 
