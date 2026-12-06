@@ -4,31 +4,34 @@ This repo is both the bug report and a minimal plugin marketplace that reproduce
 
 ## Summary
 
-On several Claude platforms (claude.ai Chat on web and Desktop, Cowork, and the mobile app) the `/` skill menu is broken for plugin skills. It lists skills that can't be run, hides skills that can, or both.
+On several Claude platforms the slash-skills-menu is broken for plugin skills. It lists skills that can't be run, hides skills that can, or both.
 
-The skill **loader** is consistent across every platform tested, including Claude Code. A plugin skill loads only if it is:
+The skill **loader** is consistent across every platform tested, including Claude Code. A skill loads if it is:
 
-- listed in `.claude-plugin/plugin.json` `skills`, or
-- located directly at `skills/<name>/SKILL.md`.
+- [1] located at `skills/<name>/SKILL.md` (referred to as depth=1); or
+- [2] listed in `.claude-plugin/plugin.json` `skills`, or
 
-The **menu** follows different rules on each claude.ai platform:
 
-- **claude.ai Chat (web and Desktop):** lists every `SKILL.md` anywhere under `skills/`, at any depth, ignoring `plugin.json`. So it offers nested skills that fail with "no skill by that name is installed", and hides listed skills outside `skills/`.
-- **Cowork:** offers only skills that load, but also hides listed skills outside `skills/`.
+The **menu** behaves differently on each Claude platform:
+
+- **Chat (claude.ai web and desktop):** lists every `SKILL.md` anywhere under `skills/`, at any depth, ignoring `plugin.json`. So it offers nested skills that fail with "no skill by that name is installed", and hides loadable skills outside `skills/`.
+- **Cowork:** offers only skills that load, but also hides loadable skills outside `skills/`.
 - **Mobile app:** lists no plugin skills at all, though they load when typed by name.
+- **Claude Code:** is the only one where the menu matches its loader.
 
-Only Claude Code's menu matches its loader.
+## Summary Table
+**Loads** = the skill loads and runs when invoked. <br>
+**Menu** = the skill is offered when typing `/`.  <br>
+On a correct platform the two halves of each row match.
 
-## Results
-
-| Platform | Runs: depth1 | Runs: depth2–6 | Runs: outside | Menu: depth1 | Menu: depth2–6 | Menu: outside |
+| Platform | Loads: <br>depth1 | Loads: <br> depth2–6 | Loads: <br>outside | Menu: <br>depth1 | Menu: <br>depth2–6 | Menu: <br>outside |
 |---|---|---|---|---|---|---|
 | Claude Code | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
 | Cowork | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ |
 | claude.ai Chat (web / Desktop) | ✅ | ❌ | ✅ | ✅ | ✅ ⚠️ | ❌ |
 | Mobile app | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
 
-**Runs** = the skill loads when invoked. **Menu** = the skill is offered when typing `/`. On a correct platform the two halves of each row match.
+
 
 `claude plugin validate .` on this repo also reports only `skill-menu-probes:probe-depth1` and `skill-menu-probes:probe-outside` as the plugin's skills, which agrees with the loader.
 
@@ -36,14 +39,14 @@ Only Claude Code's menu matches its loader.
 
 One plugin, `skill-menu-probes`, with six do-nothing probe skills. All have `disable-model-invocation: true`, so they only run when typed.
 
-| Probe | Path | Listed in `plugin.json` | Should load |
+| Probe | Path | Listed in `plugin.json` | Should load and show in menu |
 |---|---|---|---|
-| probe-depth1 | `skills/probe-depth1/` | no | yes (directly under `skills/`) |
+| probe-depth1 | `skills/probe-depth1/` | no | yes [1] |
 | probe-depth2 | `skills/nest/probe-depth2/` | no | no |
 | probe-depth3 | `skills/nest/deep/probe-depth3/` | no | no |
 | probe-depth4 | `skills/nest/deep/d4/probe-depth4/` | no | no |
 | probe-depth6 | `skills/nest/deep/d4/d5/d6/probe-depth6/` | no | no |
-| probe-outside | `probes/probe-outside/` | yes | yes (listed) |
+| probe-outside | `probes/probe-outside/` | yes | yes [2] |
 
 ## Steps to reproduce
 
