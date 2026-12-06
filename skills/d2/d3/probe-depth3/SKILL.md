@@ -1,6 +1,6 @@
 ---
 name: probe-depth3
-description: "Skill-menu probe (3 levels below skills/, not listed). Never use for a task."
+description: "Skill-menu probe (skills/d2/d3/probe-depth3, depth 3, not in plugin.json). Never use for a task."
 disable-model-invocation: true
 ---
 

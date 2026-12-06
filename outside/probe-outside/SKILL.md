@@ -1,6 +1,6 @@
 ---
 name: probe-outside
-description: "Skill-menu probe (outside skills/, listed in plugin.json). Never use for a task."
+description: "Skill-menu probe (outside/probe-outside, outside skills/, in plugin.json). Never use for a task."
 disable-model-invocation: true
 ---
 

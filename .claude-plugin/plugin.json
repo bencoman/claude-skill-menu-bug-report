@@ -1,8 +1,8 @@
 {
   "name": "skill-menu-probes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Probe skills that reproduce a mismatch between the claude.ai skill menu and the skills that actually load.",
   "author": { "name": "Ben Coman" },
   "license": "MIT",
-  "skills": ["./probes/probe-outside"]
+  "skills": ["./outside/probe-outside"]
 }
