@@ -1,0 +1,8 @@
+{
+  "name": "claude-skill-menu-bug-report",
+  "owner": { "name": "Ben Coman" },
+  "description": "Repro marketplace for a claude.ai skill-menu bug.",
+  "plugins": [
+    { "name": "skill-menu-probes", "source": "./", "description": "Probe skills at several depths, inside and outside skills/." }
+  ]
+}
