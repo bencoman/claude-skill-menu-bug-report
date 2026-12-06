@@ -2,6 +2,8 @@
 
 This repo is both the bug report and a minimal plugin marketplace that reproduces it.
 
+Filed as [anthropics/claude-code#114427](https://github.com/anthropics/claude-code/issues/114427).
+
 ## Summary
 
 On several Claude platforms the slash-skills-menu is broken for plugin skills. It shows skills that can't be run, hides skills that can, or both.
