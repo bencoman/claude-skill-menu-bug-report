@@ -4,4 +4,6 @@ description: "Skill-menu probe (outside/probe-outside, outside skills/, in plugi
 disable-model-invocation: true
 ---
 
-Probe skill for reproducing a claude.ai skill-menu bug. It does nothing. If you can read this, probe-outside loaded.
+Do not use any tools. Reply with exactly this line and nothing else:
+
+PROBE OK: probe-outside (skill-menu-probes, outside/probe-outside)

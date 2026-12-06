@@ -35,7 +35,7 @@ On a correct platform the two halves of each row match.
 
 ## The probe plugin
 
-One plugin, `skill-menu-probes`, with four do-nothing probe skills. All have `disable-model-invocation: true`, so they only run when typed.
+One plugin, `skill-menu-probes`, with four probe skills. All have `disable-model-invocation: true`, so they only run when typed. A probe that loads replies with one fixed line, `PROBE OK: <name> (skill-menu-probes, <path>)`, and uses no tools.
 
 | Probe | Path | In `plugin.json` `skills` | Should load and show in menu |
 |---|---|---|---|
@@ -53,16 +53,16 @@ Plugins added to a Claude account reach every platform: Chat, Cowork and the mob
 1. Open the **Plugins** page: go to `https://claude.ai/plugins`, or in a chat click **+** in the message box → **Plugins** → **Add or manage plugins**.
 2. Click **Add → Add marketplace**, enter `bencoman/claude-skill-menu-bug-report`, and click **Sync**.
 3. Add the **skill-menu-probes** plugin from the marketplace.
-4. Open **Add → Manage marketplaces** and confirm the marketplace shows a **Synced commit**. Open the plugin's page and confirm its version is `1.0.1`.
+4. Open **Add → Manage marketplaces** and confirm the marketplace shows a **Synced commit**. Open the plugin's page and confirm its version is `1.0.2`.
 5. Wait a minute or so before testing. Right after a sync, the menu and loading can lag behind.
 
 ### Chat (claude.ai web and Desktop Chat tab)
 
 1. Start a new chat.
 2. Type `/probe` (don't send). Note which probes the menu shows.
-3. Pick `probe-depth1` from the menu and send it. It runs.
+3. Pick `probe-depth1` from the menu and send it. It replies `PROBE OK: probe-depth1 (skill-menu-probes, skills/probe-depth1)`.
 4. Pick `probe-depth2` from the menu and send it, then `probe-depth3`. Each gets "no skill by that name is installed in this session".
-5. Type `/skill-menu-probes:probe-outside` by hand (the menu doesn't offer it) and send it. It runs.
+5. Type `/skill-menu-probes:probe-outside` by hand (the menu doesn't offer it) and send it. It replies `PROBE OK: probe-outside (skill-menu-probes, outside/probe-outside)`.
 
 **Expected:** the menu offers `probe-depth1` and `probe-outside` only.<br>
 **Actual:** the menu offers `probe-depth1` to `probe-depth3`, two of which can't run, and doesn't offer `probe-outside`, which can.
@@ -71,9 +71,9 @@ Plugins added to a Claude account reach every platform: Chat, Cowork and the mob
 
 1. Start a new Cowork task.
 2. Type `/probe` (don't send). Note which probes the menu shows.
-3. Send `/probe-depth1`. It runs.
+3. Send `/probe-depth1`. It replies `PROBE OK: probe-depth1 …`.
 4. Send `/probe-depth2`. It isn't installed.
-5. Send `/skill-menu-probes:probe-outside`. It runs.
+5. Send `/skill-menu-probes:probe-outside`. It replies `PROBE OK: probe-outside …`.
 
 **Expected:** the menu offers `probe-depth1` and `probe-outside`.<br>
 **Actual:** the menu offers only `probe-depth1`. `probe-outside` runs but isn't offered.
@@ -82,9 +82,9 @@ Plugins added to a Claude account reach every platform: Chat, Cowork and the mob
 
 1. Force-close and reopen the Claude app, then start a new chat.
 2. Type `/probe`, then `/skill-menu` (don't send). Note what the menu shows: no plugin skills appear, only standalone skills such as `deep-research`.
-3. Send `/probe-depth1`. It runs.
+3. Send `/probe-depth1`. It replies `PROBE OK: probe-depth1 …`.
 4. Send `/probe-depth2`. It isn't installed.
-5. Send `/probe-outside`. It runs.
+5. Send `/probe-outside`. It replies `PROBE OK: probe-outside …`.
 
 **Expected:** the menu offers `probe-depth1` and `probe-outside`.<br>
 **Actual:** the menu offers no plugin skills at all, though the loadable ones run when typed.
@@ -93,7 +93,7 @@ Plugins added to a Claude account reach every platform: Chat, Cowork and the mob
 
 1. Start `claude`, signed in with the same account. Wait for the background sync; if you see "Plugins changed", run `/reload-plugins`.
 2. Type `/skill-menu-probes:probe` (don't send).
-3. Optionally, `/exit` and run `claude plugin list`: the plugin shows as `skill-menu-probes@synced`, version `1.0.1`.
+3. Optionally, `/exit` and run `claude plugin list`: the plugin shows as `skill-menu-probes@synced`, version `1.0.2`.
 
 **Expected:** the menu offers `probe-depth1` and `probe-outside`.<br>
 **Actual:** as expected. The menu matches what loads.

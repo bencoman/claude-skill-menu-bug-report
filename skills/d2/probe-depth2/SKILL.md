@@ -4,4 +4,6 @@ description: "Skill-menu probe (skills/d2/probe-depth2, depth 2, not in plugin.j
 disable-model-invocation: true
 ---
 
-Probe skill for reproducing a claude.ai skill-menu bug. It does nothing. If you can read this, probe-depth2 loaded.
+Do not use any tools. Reply with exactly this line and nothing else:
+
+PROBE OK: probe-depth2 (skill-menu-probes, skills/d2/probe-depth2)
